@@ -4,14 +4,18 @@
 
 ## 编译复读机
 
-安装 Go 1.21 或更高版本，然后克隆示例仓库。[Go 安装说明](https://go.dev/doc/install)
+**插件必须使用与目标 OMG 发行版完全相同的 Go 工具链编译。** 本示例使用 SDK v0.1.0，对应的编译器是 **Go 1.26.2**。
+
+首次安装 Go，请按**编译电脑**的系统和架构下载 Go 1.26.2。已有 Go 1.21 或以上版本可以直接运行下面的脚本，脚本会按需下载并校验 Go 1.26.2，再用它生成插件。[下载 Go 1.26.2](https://go.dev/dl/#go1.26.2)
+
+打开本仓库中包含 `build.sh`、`build.cmd` 和 `repeater` 的文件夹，在这里打开终端。使用 GitHub 的 **Code → Download ZIP** 时，先解压再打开该文件夹。使用 Git 时，执行下面两行即可进入示例目录。
 
 ```sh
 git clone https://github.com/OmineDev/neomega-dynamic-components.git
 cd neomega-dynamic-components
 ```
 
-从下表选择运行 OMG 的平台，在仓库根目录执行对应命令。首次编译时，Go 会下载 SDK、其他依赖以及所需的工具链。例如在 Windows 上为 Linux 服务器编译，运行 `.\build.cmd linux`。
+按**运行 OMG 的设备**选行，按**编译电脑的系统**选列，执行对应命令。例如在 Windows 上为 Linux amd64 服务器编译，运行 `.\build.cmd linux`，产物是 `buildenv/linux-amd64/repeater.a`。首次构建需要联网下载 SDK 和依赖。
 
 | OMG 运行平台 | macOS / Linux 终端 | Windows PowerShell / CMD | 生成的归档 |
 | --- | --- | --- | --- |
