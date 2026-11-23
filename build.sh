@@ -1,9 +1,8 @@
-docker run --rm \
-    --platform linux/amd64 \
-    -e HTTPS_PROXY=http://127.0.0.1:7890 \
-    --network host \
-    -v $(pwd):/workspace \
-    -v $(cd ~/.cache/docker_omega_build_cache && pwd):/root/go \
-    -v $(cd ~/.cache/docker_omega_build_cache/build_cache && pwd):/root/.cache/go-build \
-    neomega:builder_amd64 \
-    make -C /workspace build
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+# Bootstrap only the standard-library driver, on the build machine's own OS/arch.
+export OMG_TARGET_OS="${GOOS:-}" OMG_TARGET_ARCH="${GOARCH:-}"
+unset GOOS GOARCH GOFLAGS GOEXPERIMENT GOAMD64 GOARM64
+export GOENV=off GO111MODULE=off GOTOOLCHAIN=local CGO_ENABLED=0
+exec "${GO:-go}" run ./scripts/build.go "$@"
