@@ -1,4 +1,4 @@
-module github.com/OmineDev/neomega-dynamic-components
+module neomega-dynamic-components
 
 go 1.26
 
