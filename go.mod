@@ -2,7 +2,7 @@ module neomega-dynamic-components
 
 go 1.26
 
-require github.com/OmineDev/neomega-plugin-sdk v0.1.0
+require github.com/OmineDev/neomega-plugin-sdk v0.2.0
 
 require (
 	github.com/go-gl/mathgl v1.1.0 // indirect
